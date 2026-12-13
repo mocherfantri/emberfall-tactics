@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — Wardens of the Dusk Gate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="titleBlock">
+      <div id="gameTitle">🔥 EMBERFALL TACTICS</div>
+      <div id="battleName">Wardens of the Dusk Gate</div>
+    </div>
+    <div id="orderStrip" aria-label="Turn order"></div>
+    <div id="topButtons">
+      <button id="helpBtn" title="How to play">?</button>
+      <button id="muteBtn" title="Sound on/off">🔊</button>
+      <button id="restartBtn" title="Restart battle">↻</button>
+    </div>
+  </header>
+  <main id="stage">
+    <section id="boardWrap">
+      <canvas id="board" width="836" height="608"></canvas>
+      <div id="banner"></div>
+    </section>
+    <aside id="panel">
+      <div id="phaseLabel" class="playerPhase">Turn 1 · ☀ YOUR TURN</div>
+      <div id="objective"></div>
+      <div id="unitCard"></div>
+      <div id="forecast" class="hidden"></div>
+      <div id="actions">
+        <button data-action="attack">⚔ Attack</button>
+        <button data-action="ability">✦ Ability</button>
+        <button data-action="heal">✚ Heal</button>
+        <button data-action="wait">⏳ Wait</button>
+        <button data-action="undo">↩ Undo move</button>
+      </div>
+      <button id="endTurnBtn">END TURN ▸</button>
+      <div id="log" aria-label="Battle log"></div>
+      <div id="hintLine">Blue = move · red = strike · bamboo = cover · hill = +2 atk · shrine heals.</div>
+    </aside>
+  </main>
+  <div id="overlay" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

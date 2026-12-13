@@ -1,0 +1,152 @@
+/* Emberfall Tactics — dusk palette, chunky readable HUD for the contact sheet. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(1200px 700px at 30% -10%, #5a2d4d 0%, #2b1b3d 45%, #17102a 100%);
+  color: #f4e9d8;
+  overflow: hidden;
+}
+#app { width: 1280px; height: 720px; margin: 0 auto; padding: 10px 14px; position: relative; }
+
+#topbar { display: flex; align-items: center; gap: 16px; height: 58px; }
+#gameTitle { font-size: 24px; font-weight: 900; letter-spacing: 1px; color: #ffd166; text-shadow: 0 2px 0 #7a3b12; }
+#battleName { font-size: 14px; font-weight: 700; color: #e8b48c; }
+#orderStrip { flex: 1; display: flex; align-items: center; gap: 5px; justify-content: center; }
+.stripLabel { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #cbb8e8; margin-right: 4px; }
+.stripVs { font-size: 17px; color: #ff8c42; margin: 0 3px; }
+.chip {
+  width: 42px; height: 42px; border: 3px solid #888; border-radius: 10px;
+  background: rgba(30, 20, 48, 0.85); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; line-height: 1;
+}
+.chip.foe { background: rgba(48, 32, 78, 0.9); }
+.chip.acted { opacity: 0.42; }
+.chip.dead { opacity: 0.25; filter: grayscale(1); }
+.chip.current { box-shadow: 0 0 0 3px #fff, 0 0 14px #ffd166; transform: translateY(-3px); }
+.chipGlyph { font-size: 19px; font-weight: 900; }
+.chipHp { font-size: 11px; font-weight: 800; color: #fff; }
+#topButtons { display: flex; gap: 7px; }
+#topButtons button {
+  width: 40px; height: 40px; font-size: 18px; font-weight: 900; cursor: pointer;
+  background: #3a2a58; color: #ffd166; border: 2px solid #6c5b9e; border-radius: 10px;
+}
+#topButtons button:hover { background: #4a3670; }
+
+#stage { display: flex; gap: 14px; margin-top: 6px; }
+#boardWrap { position: relative; }
+#board {
+  display: block; border: 4px solid #6c5b9e; border-radius: 12px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 209, 102, 0.25);
+  cursor: pointer; touch-action: manipulation;
+}
+#banner {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; pointer-events: none;
+  opacity: 0; transition: opacity 0.18s;
+}
+#banner.show { opacity: 1; }
+.bannerMain {
+  font-size: 54px; font-weight: 900; letter-spacing: 3px; color: #ffd166;
+  text-shadow: 0 4px 0 #7a3b12, 0 8px 26px rgba(0, 0, 0, 0.8);
+  background: rgba(23, 16, 42, 0.55); padding: 4px 34px; border-radius: 14px;
+}
+#banner.enemy .bannerMain { color: #c9b8ff; text-shadow: 0 4px 0 #35245e, 0 8px 26px rgba(0, 0, 0, 0.8); }
+.bannerSub { margin-top: 8px; font-size: 18px; font-weight: 700; color: #fff; text-shadow: 0 2px 8px #000; }
+
+#panel { width: 384px; display: flex; flex-direction: column; gap: 9px; }
+#phaseLabel { font-size: 21px; font-weight: 900; letter-spacing: 1px; }
+#phaseLabel.playerPhase { color: #ffd166; }
+#phaseLabel.enemyPhase { color: #c9b8ff; }
+#objective { font-size: 14.5px; font-weight: 600; color: #e8dcc4; }
+#unitCard {
+  background: rgba(30, 20, 48, 0.82); border: 2px solid #6c5b9e; border-radius: 12px;
+  padding: 10px 13px; min-height: 126px;
+}
+.cardHint { font-size: 15px; line-height: 1.55; color: #d9cdea; }
+.cardHead { display: flex; gap: 11px; align-items: center; }
+.cardGlyph {
+  width: 46px; height: 46px; border-radius: 11px; display: flex; align-items: center;
+  justify-content: center; font-size: 27px; font-weight: 900; color: #241a2e;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+.cardName { font-size: 21px; font-weight: 900; }
+.cardTitle { font-size: 13px; font-weight: 700; color: #cbb8e8; }
+.hpBar {
+  position: relative; height: 19px; margin-top: 9px; border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55); border: 1.5px solid rgba(255, 255, 255, 0.35); overflow: hidden;
+}
+.hpFill { height: 100%; background: linear-gradient(90deg, #57a773, #6fce62); transition: width 0.3s; }
+.hpBar span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; text-shadow: 0 1px 3px #000;
+}
+.statRow { display: flex; gap: 13px; margin-top: 8px; font-size: 14px; font-weight: 700; flex-wrap: wrap; }
+.statRow b { color: #ffd166; }
+.cardBlurb { margin-top: 6px; font-size: 13.5px; color: #d9cdea; line-height: 1.4; }
+.cardAbility { margin-top: 5px; font-size: 14px; font-weight: 800; color: #ffb347; }
+
+#forecast {
+  background: linear-gradient(160deg, rgba(90, 32, 32, 0.92), rgba(48, 20, 40, 0.92));
+  border: 2px solid #e4572e; border-radius: 12px; padding: 10px 13px;
+}
+#forecast.hidden { display: none; }
+.fcTitle { font-size: 13px; font-weight: 900; letter-spacing: 2px; color: #ffb59d; }
+.fcRow { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; margin-top: 4px; }
+.fcRow.small { font-size: 14px; font-weight: 700; color: #e8dcc4; }
+.fcRow.counter { font-size: 14.5px; color: #c9b8ff; border-top: 1px dashed rgba(255,255,255,0.3); padding-top: 5px; }
+.fcKill { color: #ff6b5e; }
+.fcNote { font-size: 13.5px; font-weight: 700; color: #a8e6b0; margin-top: 2px; }
+
+#actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#actions button {
+  padding: 9px 6px; font-size: 16px; font-weight: 900; cursor: pointer; border-radius: 11px;
+  background: #3a2a58; color: #f4e9d8; border: 2.5px solid #6c5b9e;
+}
+#actions button:hover:not(:disabled) { background: #4a3670; }
+#actions button:disabled { opacity: 0.35; cursor: default; }
+#actions button.armed { background: #8a3b12; border-color: #ffb347; color: #fff; box-shadow: 0 0 12px rgba(255, 140, 66, 0.6); }
+#endTurnBtn {
+  padding: 14px; font-size: 20px; font-weight: 900; letter-spacing: 1px; cursor: pointer;
+  background: linear-gradient(180deg, #f2b134, #e07b24); color: #33190a;
+  border: 3px solid #ffd166; border-radius: 12px;
+}
+#endTurnBtn:disabled { opacity: 0.4; cursor: default; }
+#endTurnBtn.pulse { animation: pulse 0.9s infinite alternate; }
+@keyframes pulse { from { box-shadow: 0 0 4px #ffb347; } to { box-shadow: 0 0 22px #ffb347; } }
+
+#log {
+  flex: 1; min-height: 64px; overflow-y: auto; font-size: 13.5px; line-height: 1.45;
+  background: rgba(18, 12, 32, 0.7); border: 1.5px solid #4a3670; border-radius: 10px; padding: 8px 11px;
+  color: #d9cdea;
+}
+#hintLine { font-size: 12.5px; color: #a893c9; line-height: 1.45; }
+
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(16, 10, 30, 0.72); backdrop-filter: blur(2px); z-index: 5; border-radius: 8px;
+}
+#overlay.hidden { display: none; }
+.sheet {
+  width: 760px; max-height: 660px; overflow-y: auto; text-align: center;
+  background: linear-gradient(170deg, #3d2456, #241737); border: 3px solid #ffd166;
+  border-radius: 20px; padding: 34px 48px; box-shadow: 0 24px 70px rgba(0,0,0,0.7);
+}
+.sheet h1 { font-size: 52px; font-weight: 900; letter-spacing: 2px; color: #ffd166; text-shadow: 0 4px 0 #7a3b12; }
+.sheet h2 { font-size: 19px; font-weight: 800; color: #e8b48c; letter-spacing: 3px; margin-top: 2px; }
+.sheet p { font-size: 16.5px; line-height: 1.55; color: #efe4cf; margin-top: 14px; }
+.howGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+.howCell { background: rgba(0,0,0,0.32); border: 1.5px solid #6c5b9e; border-radius: 12px; padding: 11px 8px; font-size: 13.5px; line-height: 1.45; }
+.howCell .big { font-size: 26px; display: block; margin-bottom: 4px; }
+.diffRow { display: flex; gap: 12px; justify-content: center; margin-top: 22px; }
+.diffRow button, .bigBtn {
+  padding: 14px 30px; font-size: 19px; font-weight: 900; cursor: pointer; border-radius: 13px;
+  background: #3a2a58; color: #f4e9d8; border: 3px solid #6c5b9e;
+}
+.diffRow button:hover, .bigBtn:hover { border-color: #ffd166; }
+.diffRow button.primary, .bigBtn.primary {
+  background: linear-gradient(180deg, #f2b134, #e07b24); color: #33190a; border-color: #ffd166;
+}
+.stars { font-size: 46px; letter-spacing: 8px; color: #ffd166; text-shadow: 0 3px 0 #7a3b12; }
+.statTable { margin: 16px auto 4px; font-size: 17px; font-weight: 700; line-height: 1.7; }
+</style>
